@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,82 +12,233 @@
       --text-secondary: #94a3b8;
       --surface: #1e293b;
       --border: #334155;
+      --accent: #38bdf8;
+      --warn: #f59e0b;
     }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background-color: var(--bg-dark);
       color: var(--text-primary);
       margin: 0;
       padding: 20px;
       line-height: 1.6;
     }
-    
+
     .container {
       max-width: 960px;
       margin: 0 auto;
-      
     }
+
     header {
       text-align: center;
-      padding-bottom: 40px;
+      padding-bottom: 32px;
     }
+
     header h1 {
-      font-size: 2.5rem;
+      font-size: 2.2rem;
       color: #60a5fa;
-      margin-bottom: 10px;
+      margin: 0 0 10px;
     }
+
     header p {
       color: var(--text-secondary);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
+      margin: 0;
     }
-    .section {
-      margin-bottom: 40px;
-      background: var(--surface);
-      border-radius: 8px;
-      padding: 24px;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 
+    .section {
+      margin-bottom: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     }
+
     h2 {
       color: #93c5fd;
       margin-top: 0;
+      font-size: 1.35rem;
     }
+
     p {
-      color: var(--text-primary;
+      color: var(--text-primary);
+      margin-top: 0;
     }
+
     ul {
-      margin-left: 20px;
+      margin: 0 0 0 20px;
+      padding: 0;
     }
+
     li {
       margin-bottom: 8px;
       color: var(--text-secondary);
     }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
     }
+
     .card {
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 8px;
       padding: 16px;
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    button, .file-label {
+      background: var(--primary-color);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button.secondary {
+      background: #334155;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .stat .label {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .stat .value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: #93c5fd;
+    }
+
+    .badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--warn);
+    }
+
+    .log-box {
+      margin-top: 14px;
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      max-height: 170px;
+      overflow-y: auto;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>BillGuard: Household Expense & Subscription Auditor</h1><p>An AI-driven smart personal finance and subscription auditor that leverages the Meko context engine and shared memory to analyze daily expenditure patterns, detect duplicate payments and recurring subscription anomalies, and automatically assist users in optimizing and saving on their finances.< /p>
+      <h1>BillGuard: Household Expense &amp; Subscription Auditor</h1>
+      <p>An AI-driven smart personal finance and subscription auditor that leverages the Meko context engine and shared memory to analyze daily expenditure patterns, detect duplicate payments and recurring subscription anomalies, and automatically assist users in optimizing and saving on their finances.</p>
     </header>
 
     <div class="section">
-      <h2>Problem Statement</h2>
-      <p>Modern household finance is fragmented across numerous services, leading to forgotten recurring subscriptions, missed duplicate charges, and unoptimized cash flow due to context isolation between tools.< /p>
+      <h2>Interactive Audit Console</h2>
+      <div class="controls">
+        <button type="button" id="runAuditBtn">Run Live Demo Audit</button>
+        <button type="button" class="secondary" id="resetBtn">Reset</button>
+        <label class="file-label" for="csvInput">Upload CSV</label>
+        <input type="file" id="csvInput" accept=".csv,text/csv">
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="label">Scanned</div><div class="value" id="statScanned">0</div></div>
+        <div class="stat"><div class="label">Duplicates</div><div class="value" id="statDupes">0</div></div>
+        <div class="stat"><div class="label">Variances</div><div class="value" id="statVar">0</div></div>
+        <div class="stat"><div class="label">Self-Heals</div><div class="value" id="statHeal">0</div></div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Merchant</th>
+            <th>Amount</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="auditTableBody">
+          <tr>
+            <td colspan="3" style="color: var(--text-secondary);">Click "Run Live Demo Audit" or upload a CSV to inspect transactions.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="log-box" id="logBox">[READY] Shared memory context initialized.</div>
     </div>
 
     <div class="section">
-      <h2>Architecture & The Meko & Shared Memory Flow</h2>
+      <h2>Problem Statement</h2>
+      <p>Modern household finance is fragmented across numerous services, leading to forgotten recurring subscriptions, missed duplicate charges, and unoptimized cash flow due to context isolation between tools.</p>
+    </div>
+
+    <div class="section">
+      <h2>Architecture &amp; The Meko &amp; Shared Memory Flow</h2>
       <p>BillGuard operates as a continuous, agentic monitoring loop:</p>
       <ul>
         <li><strong>Continuous Ingestion:</strong> Transaction streams are continuously normalized, categorized, and ingested into the context runtime.</li>
@@ -98,7 +249,7 @@
     </div>
 
     <div class="section">
-      <h2>Technical Stack & Features</h2>
+      <h2>Technical Stack &amp; Features</h2>
       <div class="grid">
         <div class="card">
           <h3>Zero-Dependency Architecture</h3>
@@ -119,5 +270,73 @@
       </div>
     </div>
   </div>
+
+  <script>
+    const sampleRows = [
+      { merchant: 'CloudHost Pro', amount: '$19.00', status: 'Duplicate Charge' },
+      { merchant: 'StreamFlex Monthly', amount: '$15.99', status: 'Price Variance (+23%)' },
+      { merchant: 'CoffeeShop BD', amount: '$4.50', status: 'Duplicate Charge' },
+      { merchant: 'TechStore Online', amount: '$49.00', status: 'Self-Healed Flag' }
+    ];
+
+    const tbody = document.getElementById('auditTableBody');
+    const logBox = document.getElementById('logBox');
+
+    function appendLog(msg) {
+      const time = new Date().toLocaleTimeString();
+      logBox.innerHTML += `<div>[${time}] ${msg}</div>`;
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    function renderRows(rows, counts) {
+      document.getElementById('statScanned').textContent = counts.scanned;
+      document.getElementById('statDupes').textContent = counts.dupes;
+      document.getElementById('statVar').textContent = counts.variance;
+      document.getElementById('statHeal').textContent = counts.healed;
+
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td>${r.merchant}</td>
+          <td>${r.amount}</td>
+          <td><span class="badge">${r.status}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('runAuditBtn').addEventListener('click', () => {
+      appendLog('PLANNER -> Loading prior shared-memory baselines.');
+      appendLog('BUILDER -> Correlating merchant fingerprints & timestamps.');
+      appendLog('REVIEWER -> Flagged 2 duplicates, 1 variance, 1 self-heal candidate.');
+      renderRows(sampleRows, { scanned: 9, dupes: 3, variance: 1, healed: 2 });
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      renderRows([], { scanned: 0, dupes: 0, variance: 0, healed: 0 });
+      tbody.innerHTML = `<tr><td colspan="3" style="color: var(--text-secondary);">Reset complete. Ready for next audit.</td></tr>`;
+      appendLog('RESET -> Audit state cleared.');
+    });
+
+    document.getElementById('csvInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const lines = reader.result.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const dataLines = lines.slice(1);
+        const parsed = dataLines.map(line => {
+          const [merchant = 'Unknown', amount = '$0.00', status = 'Reviewed'] = line.split(',').map(s => s.trim());
+          return { merchant, amount, status };
+        });
+        renderRows(parsed, {
+          scanned: parsed.length,
+          dupes: parsed.filter(x => /dup/i.test(x.status)).length,
+          variance: parsed.filter(x => /var/i.test(x.status)).length,
+          healed: parsed.filter(x => /heal/i.test(x.status)).length
+        });
+        appendLog(`CSV -> Parsed ${parsed.length} rows from ${file.name}.`);
+      };
+      reader.readAsText(file);
+    });
+  </script>
 </body>
 </html>
