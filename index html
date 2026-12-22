@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BillGuard: Household Expense & Subscription Auditor</title>
+  <style>
+    :root {
+      --primary-color: #3b82f6;
+      --bg-dark: #0f172a;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --surface: #1e293b;
+      --border: #334155;
+    }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      margin: 0;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      
+    }
+    header {
+      text-align: center;
+      padding-bottom: 40px;
+    }
+    header h1 {
+      font-size: 2.5rem;
+      color: #60a5fa;
+      margin-bottom: 10px;
+    }
+    header p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+    }
+    .section {
+      margin-bottom: 40px;
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+    }
+    h2 {
+      color: #93c5fd;
+      margin-top: 0;
+    }
+    p {
+      color: var(--text-primary;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+      color: var(--text-secondary);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>BillGuard: Household Expense & Subscription Auditor</h1><p>An AI-driven smart personal finance and subscription auditor that leverages the Meko context engine and shared memory to analyze daily expenditure patterns, detect duplicate payments and recurring subscription anomalies, and automatically assist users in optimizing and saving on their finances.< /p>
+    </header>
+
+    <div class="section">
+      <h2>Problem Statement</h2>
+      <p>Modern household finance is fragmented across numerous services, leading to forgotten recurring subscriptions, missed duplicate charges, and unoptimized cash flow due to context isolation between tools.< /p>
+    </div>
+
+    <div class="section">
+      <h2>Architecture & The Meko & Shared Memory Flow</h2>
+      <p>BillGuard operates as a continuous, agentic monitoring loop:</p>
+      <ul>
+        <li><strong>Continuous Ingestion:</strong> Transaction streams are continuously normalized, categorized, and ingested into the context runtime.</li>
+        <li><strong>Duplicate Detection:</strong> Leveraging Meko's shared memory and timestamp correlation algorithms, the agent flags recurring payments matching merchant profile and amounts within configurable tolerance windows.</li>
+        <li><strong>Subscription Variance Analysis:</strong> By tracking temporal intervals, the system builds an expected baseline for each recurring debit, alerting users to price hikes or ghost subscriptions.</li>
+        <li><strong>Self-Healing Audit Trail:</strong> Every detection creates a deterministic trace in YugabyteDB. Users can inspect decision logs and issue remediation commands directly from the UI.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>Technical Stack & Features</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Zero-Dependency Architecture</h3>
+          <p>Built with pure HTML5, CSS3, and modern ES6+ JavaScript—no heavyweight build steps required.</p>
+        </div>
+        <div class="card">
+          <h3>Sample CSV Parser</h3>
+          <p>Instant drag-and-drop ingestion for standard bank statement CSVs with auto-detection of common column patterns.</p>
+        </div>
+        <div class="card">
+          <h3>Adaptive Duplicate Engine</h3>
+          <p>Heuristic matching that accounts for date variability, fractional currency adjustments, and normalized merchant names.</p>
+        </div>
+        <div class="card">
+          <h3>Subscription Timeline</h3>
+          <p>Visual mapping of monthly recurring debits to identify billing cycles, anomalies, and potential savings.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
